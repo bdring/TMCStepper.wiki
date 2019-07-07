@@ -16,7 +16,6 @@ Before sending data to the drivers, you need to set the number of drivers you ar
 
 ```
 TMC2130Stepper driver(CS_PIN, R_SENSE); // only create one driver object
-
 driver.set_axis_count(2);
 
 driver.set_axis(0);   // target the first driver
