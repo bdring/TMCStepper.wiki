@@ -2,11 +2,11 @@
 
 ### General Description
 
-An alternate way to connect SPI devices is to [daisy chain](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) the data lines. SPI devices are shift registers. As data is is received on the MOSI pin, data is shifted out on the MISO pin. You connect the MISO pin of one part to the MOSI pin of the next part. The last part sends the MISO data back to the master. This uses less select lines because the they all share one select line.
+An alternate way to connect SPI devices is to [daisy chain](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) the data lines. SPI devices are shift registers. As data is is received on the MOSI pin, data is shifted out on the MISO pin. You connect the MISO pin of one driver to the MOSI pin of the next driver. The last driver sends the MISO data back to the master. This uses less select lines because the they all share one select line.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/SPI_three_slaves_daisy_chained.svg/700px-SPI_three_slaves_daisy_chained.svg.png)
 
-In the example shown above, to send data to second device, you would send the data to the first device, then send an equal number of bits to shift the data out of the first device, into the second device. The devices will ignore the data until the select line is changed from low to high.
+In the example shown above, to send data to second driver, you would send the data to the first driver, then send an equal number of bits to shift the data out of the first driver, into the second driver. All drivers will ignore the data until the select line is changed from low to high.
 
 ### Use With TMCStepper Library
 
