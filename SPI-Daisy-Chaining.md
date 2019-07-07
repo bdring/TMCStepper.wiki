@@ -14,7 +14,22 @@ The implementation used with this library can only change data on one driver at 
 
 Before sending data to the drivers, you need to set the number of drivers you are using with TMCxxxxStepper.set_axis_count(x). The max count is 6. Before using any functions, you must set the index of the drivers you want to target. The first driver is index 0.
 
+```
+TMC2130Stepper driver(CS_PIN, R_SENSE); // only create one driver object
 
+driver.set_axis_count(2);
+driver.set_axis(0);   // target the first driver
+driver.begin();
+driver.toff(5);                 // Enables driver in software
+driver.rms_current(600);        // Set motor RMS current
+driver.microsteps(16);          // Set microsteps to 1/16th
+
+driver.set_axis(1);   // target the second driver
+driver.begin();
+driver.toff(5);                 // Enables driver in software
+driver.rms_current(600);        // Set motor RMS current
+driver.microsteps(16);          // Set microsteps to 1/16th
+```
 
 
 
