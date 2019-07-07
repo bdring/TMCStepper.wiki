@@ -10,10 +10,9 @@ In the example shown above, to send data to second device, you would send the da
 
 ### Use With TMCStepper Library
 
-The implementation used with this library can only change data on one driver at a time. It will send dummy data to other drivers as needed to get the data into and out of the targeted driver. This method is less efficient with the data needed to be sent, it uses less memory and has less impact on the original design of the library. 
+The implementation used with this library can only change data on one driver at a time. It will send dummy data to other drivers as needed to get the data into and out of the targeted driver. This method is less efficient, with more data needed to be sent, but it uses less memory and has less impact on the original design of the library. These changes should not affect any existing sketches using this library.
 
 Before sending data to the drivers, you need to set the number of drivers you are using with TMCxxxxStepper.set_axis_count(x). The max count is 6. Before using any functions, you must set the index of the drivers you want to target. The first driver is index 0.
-
 ```
 TMC2130Stepper driver(CS_PIN, R_SENSE); // only create one driver object
 driver.set_axis_count(2);
