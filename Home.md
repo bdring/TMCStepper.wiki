@@ -1,1 +1,1 @@
-Welcome to the TMCStepper wiki!
+https://github.com/bdring/TMCStepper/wiki/SPI-Daisy-Chaining
